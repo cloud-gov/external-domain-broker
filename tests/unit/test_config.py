@@ -113,7 +113,6 @@ def mocked_env(
     monkeypatch.setenv("SMTP_PASS", "this-password-is-invalid")
     monkeypatch.setenv("SMTP_FROM", "no-reply@example.com")
     monkeypatch.setenv("SMTP_TO", "alerts@example.com")
-    monkeypatch.setenv("SMTP_CERT", "A_REAL_CERT_WOULD_BE_LONGER_THAN_THIS")
     monkeypatch.setenv("CDN_LOG_BUCKET", "my-bucket.s3.amazonaws.com")
     monkeypatch.setenv("WAF_RATE_LIMIT_RULE_GROUP_ARN", "fake-rate-limit-group-arn")
     monkeypatch.setenv("CF_API_URL", "mock://cf")
@@ -204,7 +203,6 @@ def test_config_sets_smtp_variables(env, monkeypatch, mocked_env):
     assert config.SMTP_PASS == "this-password-is-invalid"
     assert config.SMTP_HOST == "127.0.0.1"
     assert config.SMTP_PORT == 1025
-    assert config.SMTP_CERT == "A_REAL_CERT_WOULD_BE_LONGER_THAN_THIS"
     assert config.SMTP_TO == "alerts@example.com"
 
 

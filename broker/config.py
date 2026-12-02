@@ -75,7 +75,6 @@ class Config:
     SECRET_KEY: str
     SMTP_HOST: str
     SMTP_FROM: str
-    SMTP_CERT: Optional[str]
     SMTP_USER: Optional[str]
     SMTP_PASS: Optional[str]
     SMTP_PORT: int
@@ -176,7 +175,6 @@ class Config:
         self.SECRET_KEY = "NONE"
         self.SMTP_HOST = "NONE"
         self.SMTP_FROM = "NONE"
-        self.SMTP_CERT = None
         self.SMTP_USER = None
         self.SMTP_PASS = None
         self.SMTP_PORT = 1234
@@ -241,7 +239,6 @@ class AppConfig(Config):
 
         self.SMTP_HOST = self.env("SMTP_HOST")
         self.SMTP_FROM = self.env("SMTP_FROM")
-        self.SMTP_CERT = self.env("SMTP_CERT")
         self.SMTP_USER = self.env("SMTP_USER")
         self.SMTP_PASS = self.env("SMTP_PASS")
         self.SMTP_PORT = self.env.int("SMTP_PORT")

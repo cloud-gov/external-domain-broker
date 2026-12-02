@@ -10,7 +10,7 @@ provisions Let's Encrypt certificates for a given domain, and configures
 either AWS ALBs (created out-of-band) or an AWS CloudFront distribution
 (created by the broker) to use that certificate.
 
-## AWS GovCloud 
+## AWS GovCloud
 
 It's important to note this broker and it's configuration was designed first
 and foremost for AWS GovCloud, which has some limitations when it comes to
@@ -31,8 +31,8 @@ are expected.
 ## Usage
 
 When users request a domain service instance, this broker will validate some
-prerequisite DNS configuration then provision a Let's Encrypt certificate, 
-an ELB and a CloudFront CDN, and wire them all up together. 
+prerequisite DNS configuration then provision a Let's Encrypt certificate,
+an ELB and a CloudFront CDN, and wire them all up together.
 
 ### Let's Encrypt Challenge Challenges
 
@@ -91,32 +91,31 @@ to `<their-domain>.<our-configured-domain>`, which routes traffic to their site.
 
 The Broker can be configured via the following environment variables:
 
-| Variable                         |                                                             |
-| ---------------------------------|-------------------------------------------------------------|
-| FLASK_ENV                        | Environment name for Flask                                  |
-| SECRET_KEY                       | Flask secret key                                            |
-| BROKER_USERNAME                  | Username for the broker                                     |
-| BROKER_PASSWORD                  | Password for the broker                                     |
-| DATABASE_ENCRYPTION_KEY          | Key used to encrypt database storage                        |
-| ROUTE53_ZONE_ID                  | Zone ID of Route53 zone for hosted zone for DNS_ROOT_DOMAIN |
-| DNS_ROOT_DOMAIN                  | Intermediate domain users point their DNS to                |
-| DEFAULT_CLOUDFRONT_ORIGIN        | CloudFront origin used for instances that route to CF apps  |
-| AWS_GOVCLOUD_REGION              | Region to use for AWS govcloud services                     |
-| AWS_GOVCLOUD_SECRET_ACCESS_KEY   | Access key for AWS govcloud services                        |
-| AWS_GOVCLOUD_ACCESS_KEY_ID       | Access key ID for AWS govcloud services                     |
-| AWS_COMMERCIAL_REGION            | Region to use for commercial AWS services                   |
-| AWS_COMMERCIAL_SECRET_ACCESS_KEY | Access key for commercial AWS services                      |
-| AWS_COMMERCIAL_ACCESS_KEY_ID     | Access key ID for commercial AWS services                   |
-| ALB_LISTENER_ARNS                | comma-separated list of ARNs for AWS ALB Listeners to use   |
-| DEDICATED_ALB_LISTENER_ARN_MAP      | JSON object mapping ALB listener ARNs to dedicated organization GUIDs  |
-| SMTP_HOST                        | Hostname of SMTP server (for alerts)                        |
-| SMTP_PORT                        | Port for SMTP server (for alerts)                           |
-| SMTP_CERT                        | Certificate chain to trust for SMTP server (for alerts)     |
-| SMTP_USER                        | Username for authentication with SMTP server (for alerts)   |
-| SMTP_PASS                        | Password to use for SMTP server (for alerts)                |
-| SMTP_FROM                        | Email address to send emails from (for alerts)              |
-| SMTP_TO                          | Email address to send alert emails to                       |
-|                                  |                                                             |
+| Variable                         |                                                                       |
+| -------------------------------- | --------------------------------------------------------------------- |
+| FLASK_ENV                        | Environment name for Flask                                            |
+| SECRET_KEY                       | Flask secret key                                                      |
+| BROKER_USERNAME                  | Username for the broker                                               |
+| BROKER_PASSWORD                  | Password for the broker                                               |
+| DATABASE_ENCRYPTION_KEY          | Key used to encrypt database storage                                  |
+| ROUTE53_ZONE_ID                  | Zone ID of Route53 zone for hosted zone for DNS_ROOT_DOMAIN           |
+| DNS_ROOT_DOMAIN                  | Intermediate domain users point their DNS to                          |
+| DEFAULT_CLOUDFRONT_ORIGIN        | CloudFront origin used for instances that route to CF apps            |
+| AWS_GOVCLOUD_REGION              | Region to use for AWS govcloud services                               |
+| AWS_GOVCLOUD_SECRET_ACCESS_KEY   | Access key for AWS govcloud services                                  |
+| AWS_GOVCLOUD_ACCESS_KEY_ID       | Access key ID for AWS govcloud services                               |
+| AWS_COMMERCIAL_REGION            | Region to use for commercial AWS services                             |
+| AWS_COMMERCIAL_SECRET_ACCESS_KEY | Access key for commercial AWS services                                |
+| AWS_COMMERCIAL_ACCESS_KEY_ID     | Access key ID for commercial AWS services                             |
+| ALB_LISTENER_ARNS                | comma-separated list of ARNs for AWS ALB Listeners to use             |
+| DEDICATED_ALB_LISTENER_ARN_MAP   | JSON object mapping ALB listener ARNs to dedicated organization GUIDs |
+| SMTP_HOST                        | Hostname of SMTP server (for alerts)                                  |
+| SMTP_PORT                        | Port for SMTP server (for alerts)                                     |
+| SMTP_USER                        | Username for authentication with SMTP server (for alerts)             |
+| SMTP_PASS                        | Password to use for SMTP server (for alerts)                          |
+| SMTP_FROM                        | Email address to send emails from (for alerts)                        |
+| SMTP_TO                          | Email address to send alert emails to                                 |
+|                                  |                                                                       |
 
 ## IAM Policies
 
