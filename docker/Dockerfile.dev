@@ -62,6 +62,7 @@ RUN curl -sSL "https://github.com/cloudfoundry/cli/releases/download/v8.18.4/cf8
 #update file ownership
 RUN mv /usr/local/bin/cf8 /usr/local/bin/cf
 RUN chown root:root /usr/local/bin/cf
+RUN chown -R root:root /usr/lib/dbus-1.0/
 
 #cleanup cf files
 RUN rm -f /usr/local/bin/LICENSE /usr/local/bin/NOTICE
